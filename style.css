@@ -1,6 +1,4 @@
-/* ======================
-    GENERAL STYLES
-====================== */
+
 body {
     font-family: Arial, sans-serif;
     background: #956666;
@@ -8,9 +6,6 @@ body {
     padding: 0;
 }
 
-/* ======================
-    CONTAINER
-====================== */
 .container {
     width: 60%;
     margin: auto;
@@ -20,9 +15,7 @@ body {
     margin-top: 40px;
 }
 
-/* ======================
-    BUTTONS
-====================== */
+
 .add-btn {
     margin-top: 20px;
     padding: 12px 25px;
@@ -42,9 +35,7 @@ body {
     cursor: pointer;
 }
 
-/* ======================
-    TASK BOX
-====================== */
+
 .task-box {
     background: #fafafa;
     padding: 15px;
@@ -53,11 +44,8 @@ body {
     border: 1px solid #ddd;
 }
 
-/* ======================
-    POPUP DESIGN
-====================== */
 .popup {
-    display: none;   /* THIS MAKES POPUP HIDE INITIALLY */
+    display: none;   
     position: fixed;
     top: 0;
     left: 0;
@@ -89,9 +77,7 @@ body {
     cursor: pointer;
 }
 
-/* ======================
-    LOGIN FORM
-====================== */
+
 .login-container {
     max-width: 400px;
     margin: 100px auto;
@@ -107,9 +93,7 @@ body {
     color: #5a3b3b;
 }
 
-/* ======================
-    INPUT FIELDS (Username + Password)
-====================== */
+
 .login-container input[type="text"],
 .login-container input[type="email"],
 .login-container input[type="password"] {
@@ -137,9 +121,6 @@ body {
     box-shadow: 0 0 8px rgba(168, 120, 120, 0.5);
 }
 
-/* ======================
-    LOGIN BUTTON
-====================== */
 .login-container button {
     width: 100%;
     padding: 12px;
@@ -157,9 +138,6 @@ body {
     background-color: #835959;
 }
 
-/* ======================
-    RESPONSIVE
-====================== */
 @media (max-width: 500px) {
     .container {
         width: 90%;

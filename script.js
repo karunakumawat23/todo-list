@@ -1,8 +1,4 @@
-/* ===========================
-   LOGIN / LOGOUT
-=========================== */
 
-// login
 function loginUser() {
     let user = document.getElementById("username").value.trim();
     let pass = document.getElementById("password").value.trim();
@@ -16,30 +12,23 @@ function loginUser() {
     window.location.href = "home.html";
 }
 
-// logout
+
 function logout() {
     localStorage.removeItem("loggedInUser");
     window.location.href = "index.html";
 }
 
-// home page open without login prevent
 if (window.location.pathname.includes("home.html")) {
     if (!localStorage.getItem("loggedInUser")) {
         window.location.href = "index.html";
     }
 }
 
-/* ===========================
-   REMOVE OLD TASKS + INITIALISE STORAGE
-=========================== */
+
 
 if (!localStorage.getItem("tasks")) {
     localStorage.setItem("tasks", JSON.stringify([]));
 }
-
-/* ===========================
-   POPUP
-=========================== */
 
 let popup = document.getElementById("popup");
 
@@ -51,9 +40,7 @@ function closePopup() {
     popup.style.display = "none";
 }
 
-/* ===========================
-   ADD TASK
-=========================== */
+
 
 function saveTask() {
     let title = document.getElementById("taskTitle").value.trim();
@@ -78,19 +65,16 @@ function saveTask() {
     closePopup();
     loadTasks();
 
-    // Reset save button to default
+   
     document.querySelector(".save-btn").onclick = saveTask;
 }
 
-/* ===========================
-   LOAD TASKS
-=========================== */
 
 function loadTasks() {
     let pendingDiv = document.getElementById("pendingTasks");
     let completedDiv = document.getElementById("completedTasks");
 
-    if (!pendingDiv) return; // if not home page
+    if (!pendingDiv) return; 
 
     pendingDiv.innerHTML = "";
     completedDiv.innerHTML = "";
@@ -121,9 +105,7 @@ function loadTasks() {
 
 loadTasks();
 
-/* ===========================
-   COMPLETE TASK
-=========================== */
+
 
 function completeTask(id) {
     let tasks = JSON.parse(localStorage.getItem("tasks"));
@@ -137,9 +119,7 @@ function completeTask(id) {
     loadTasks();
 }
 
-/* ===========================
-   DELETE TASK
-=========================== */
+
 
 function deleteTask(id) {
     let tasks = JSON.parse(localStorage.getItem("tasks"));
@@ -150,9 +130,6 @@ function deleteTask(id) {
     loadTasks();
 }
 
-/* ===========================
-   EDIT TASK
-=========================== */
 
 function editTask(id) {
     let tasks = JSON.parse(localStorage.getItem("tasks"));
@@ -160,12 +137,11 @@ function editTask(id) {
 
     if (!task) return;
 
-    // Open popup with current values
+
     openPopup();
     document.getElementById("taskTitle").value = task.title;
     document.getElementById("taskDesc").value = task.desc;
 
-    // Change save button functionality
     let saveBtn = document.querySelector(".save-btn");
     saveBtn.onclick = function() {
         let newTitle = document.getElementById("taskTitle").value.trim();
@@ -176,7 +152,6 @@ function editTask(id) {
             return;
         }
 
-        // Update task
         task.title = newTitle;
         task.desc = newDesc;
 
@@ -184,7 +159,7 @@ function editTask(id) {
         closePopup();
         loadTasks();
 
-        // Reset save button to default add function
+    
         saveBtn.onclick = saveTask;
     };
 }
