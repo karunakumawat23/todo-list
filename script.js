@@ -1,4 +1,12 @@
 
+const taskPopup = document.getElementById('task-popup') || document.getElementById('popup');
+const saveBtn = document.querySelector(".save-btn");
+
+if (!localStorage.getItem("tasks")) {
+    localStorage.setItem("tasks", JSON.stringify([]));
+}
+
+
 function loginUser() {
     let user = document.getElementById("username").value.trim();
     let pass = document.getElementById("password").value.trim();
@@ -26,27 +34,40 @@ if (window.location.pathname.includes("home.html")) {
 
 
 
-if (!localStorage.getItem("tasks")) {
-    localStorage.setItem("tasks", JSON.stringify([]));
-}
-
-let popup = document.getElementById("popup");
-
 function openPopup() {
-    popup.style.display = "block";
+    if (taskPopup) {
+        taskPopup.style.display = "flex"; 
+    }
+
+    saveBtn.onclick = saveTask; 
 }
 
 function closePopup() {
-    popup.style.display = "none";
+    if (taskPopup) {
+        taskPopup.style.display = "none"; 
+    }
+   
+    document.getElementById("taskTitle").value = "";
+    document.getElementById("taskDesc").value = "";
+  
+    saveBtn.onclick = saveTask;
 }
 
+
+if (taskPopup) {
+    window.onclick = function(event) {
+        if (event.target === taskPopup) {
+            closePopup();
+        }
+    }
+}
 
 
 function saveTask() {
     let title = document.getElementById("taskTitle").value.trim();
     let desc = document.getElementById("taskDesc").value.trim();
 
-    if (title === "" || desc === "") {
+    if (title === "" || desc === "") { 
         alert("Enter all details");
         return;
     }
@@ -54,7 +75,7 @@ function saveTask() {
     let tasks = JSON.parse(localStorage.getItem("tasks"));
 
     tasks.push({
-        id: Date.now(),
+        id: Date.now(), 
         title: title,
         desc: desc,
         completed: false
@@ -63,10 +84,7 @@ function saveTask() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 
     closePopup();
-    loadTasks();
-
-   
-    document.querySelector(".save-btn").onclick = saveTask;
+    loadTasks(); 
 }
 
 
@@ -74,7 +92,7 @@ function loadTasks() {
     let pendingDiv = document.getElementById("pendingTasks");
     let completedDiv = document.getElementById("completedTasks");
 
-    if (!pendingDiv) return; 
+    if (!pendingDiv || !completedDiv) return; 
 
     pendingDiv.innerHTML = "";
     completedDiv.innerHTML = "";
@@ -89,10 +107,10 @@ function loadTasks() {
                 ${
                     task.completed 
                     ? "" 
-                    : `<button onclick="completeTask(${task.id})">Complete</button>
-                       <button onclick="editTask(${task.id})">Edit</button>`
+                    : `<button class="complete-btn" onclick="completeTask(${task.id})">Complete</button>
+                       <button class="edit-btn" onclick="editTask(${task.id})">Edit</button>`
                 }
-                <button onclick="deleteTask(${task.id})">Delete</button>
+                <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
             </div>
         `;
 
@@ -102,9 +120,6 @@ function loadTasks() {
             pendingDiv.innerHTML += box;
     });
 }
-
-loadTasks();
-
 
 
 function completeTask(id) {
@@ -118,7 +133,6 @@ function completeTask(id) {
     localStorage.setItem("tasks", JSON.stringify(tasks));
     loadTasks();
 }
-
 
 
 function deleteTask(id) {
@@ -137,12 +151,9 @@ function editTask(id) {
 
     if (!task) return;
 
-
-    openPopup();
+    openPopup(); 
     document.getElementById("taskTitle").value = task.title;
     document.getElementById("taskDesc").value = task.desc;
-
-    let saveBtn = document.querySelector(".save-btn");
     saveBtn.onclick = function() {
         let newTitle = document.getElementById("taskTitle").value.trim();
         let newDesc = document.getElementById("taskDesc").value.trim();
@@ -151,15 +162,17 @@ function editTask(id) {
             alert("Enter all details");
             return;
         }
-
         task.title = newTitle;
         task.desc = newDesc;
 
         localStorage.setItem("tasks", JSON.stringify(tasks));
+        
         closePopup();
         loadTasks();
 
-    
-        saveBtn.onclick = saveTask;
     };
+}
+
+if (window.location.pathname.includes("home.html")) {
+    loadTasks();
 }
